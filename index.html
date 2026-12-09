@@ -1,206 +1,8 @@
 
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#B3201F">
-<meta name="description" content="السندباد للأحذية والشنط في الأردن">
-<title>السندباد للأحذية والشنط | الأردن</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+const SUPABASE_URL = 'https://btwfkmhcpbrwfspfvomq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_szCrTTyeyweZjagUb_byfA_4gcva6io';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-<style>
-:root{--red:#B3201F;--ink:#1F1A18;--muted:#655b56;--cream:#FBF7F4;--line:#E8DCD3;--soft:#F1E4DB}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.65}
-a{text-decoration:none}
-button{font:inherit}
-.wrap{width:min(1200px,100%);margin:auto;padding-inline:24px}
-
-header{background:#fff;border-bottom:1px solid var(--line)}
-.head{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.logo{height:56px;max-width:180px;object-fit:contain}
-.order{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;transition:.2s}
-.order:hover{filter:brightness(.92);transform:translateY(-1px)}
-
-.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px;padding-block:54px}
-.eyebrow{color:var(--red);font-weight:700;font-size:14px}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.25;margin:12px 0 18px;font-weight:800}
-.intro{font-size:18px;color:var(--muted);max-width:540px;margin:0}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 24px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:700}
-.hero-img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;display:block}
-
-/* التوصيل */
-.delivery-banner{background:#fff;border:1px solid var(--line);border-right:5px solid var(--red);border-radius:14px;padding:18px 20px;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;flex-wrap:wrap}
-.delivery-banner strong{color:var(--red);font-size:19px}
-.delivery-banner span{color:var(--muted);font-size:15px}
-
-/* شريط الأقسام السريع */
-.category-nav{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 18px;margin-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.category-nav a{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 17px;color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap;transition:.2s}
-.category-nav a:hover{background:var(--red);color:#fff;border-color:var(--red)}
-
-.products-area{background:#fff;border-block:1px solid var(--line)}
-.sections{padding-block:30px 52px}
-.section-head{margin:0 0 22px;scroll-margin-top:20px}
-h2{font-size:clamp(27px,4vw,34px);margin:0;font-weight:800}
-.section-head p{color:var(--muted);margin:5px 0 0}
-.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px}
-.product{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--cream)}
-.photo{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
-.photo img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform .25s}
-.photo:hover img{transform:scale(1.025)}
-.product-info{display:flex;flex:1;flex-direction:column;gap:12px;padding:12px}
-.product h3{font-size:15px;line-height:1.5;margin:0;flex:1;font-weight:700}
-.small{background:var(--ink);font-size:14px;min-height:42px;padding:7px 12px}
-.subsection{margin-top:42px}
-
-/* الأقسام التي لم تضاف لها صور بعد */
-.empty-section{background:var(--cream);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);margin-bottom:10px}
-.empty-section p{margin:0;font-size:14px}
-
-.how{padding-block:52px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
-.step{background:var(--soft);padding:22px;border-radius:18px}
-.step b{display:block;font-size:28px;color:var(--red);line-height:1.2}
-.step strong{display:block;font-size:19px;margin-top:8px}
-.step p{margin:4px 0 0;color:var(--muted);font-size:14px}
-
-.contact{background:var(--red);color:white}
-.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:42px}
-.contact h2{margin-bottom:8px}
-.contact p{margin:3px 0}
-.contact-links{display:flex;flex-wrap:wrap;gap:10px}
-.contact-links a{display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;min-height:44px;border:1px solid #fff;border-radius:999px;color:#fff;font-weight:700}
-.contact-links a:first-child{background:#fff;color:#8E1816}
-footer{padding:16px;text-align:center;font-size:13px;color:var(--muted)}
-
-/* معرض الصور */
-.lightbox{position:fixed;inset:0;background:#140e0ee8;z-index:10;display:none;align-items:center;justify-content:center;padding:16px}
-.lightbox.open{display:flex}
-.lightbox-inner{width:min(540px,100%);display:flex;flex-direction:column;gap:12px}
-.lightbox-top{display:flex;align-items:center;justify-content:space-between;color:#fff;gap:12px}
-.close{width:44px;height:44px;border:0;border-radius:50%;font-size:26px;background:#fff;cursor:pointer;line-height:1}
-.lightbox-stage{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;min-height:300px}
-.lightbox-stage>img{width:100%;max-height:65vh;object-fit:contain;display:block;user-select:none}
-.gallery-thumbs{display:none;gap:9px;justify-content:center;overflow-x:auto;padding:2px 0 5px}
-.gallery-thumbs.show{display:flex}
-.gallery-thumb{width:64px;height:64px;flex:0 0 64px;border:2px solid transparent;border-radius:10px;padding:2px;background:#fff;overflow:hidden;cursor:pointer}
-.gallery-thumb.active{border-color:var(--red)}
-.gallery-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-
-@media(max-width:760px){
-.hero{grid-template-columns:1fr;gap:26px;padding-block:34px}
-.hero-img{max-height:420px}
-.steps{grid-template-columns:1fr}
-.contact-inner{align-items:flex-start;flex-direction:column}
-.wrap{padding-inline:16px}
-.sections,.how{padding-block:38px}
-}
-@media(max-width:390px){
-.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.head .order{padding-inline:14px;font-size:13px}
-.logo{height:48px;max-width:140px}
-.category-nav a{font-size:13px;padding:8px 13px}
-}
-</style>
-</head>
-
-<body>
-<header>
-<div class="wrap head">
-<a href="#" aria-label="السندباد - الرئيسية">
-<img class="logo" src="assets/ffd961e21eeced474e91cc98cc7cbd02.jpg" alt="شعار السندباد للأحذية والشنط">
-</a>
-<a class="order" href="https://wa.me/962785616124?text=مرحبا%20السندباد،%20بدي%20أستفسر%20عن%20منتجاتكم" target="_blank" rel="noopener">اطلب عبر واتساب</a>
-</div>
-</header>
-
-<main>
-<section class="wrap hero">
-<div>
-<span class="eyebrow">أحذية وشنط بالأردن</span>
-<h1>خطوتك الجاية من السندباد</h1>
-<p class="intro">بوط شتوي وبواط كعب وبوابيج طبي وشنط وأحذية نسائية وولادي وبناتي بموديلات وألوان مختلفة. اختار اللي عجبك، وابعتلنا على الواتساب، وطلبك بيوصلك.</p>
-<div class="actions">
-<a class="order" href="https://wa.me/962785616124?text=مرحبا%20السندباد،%20بدي%20أستفسر%20عن%20منتجاتكم" target="_blank" rel="noopener">اطلب عبر واتساب</a>
-<a class="secondary" href="#products">شوف المنتجات</a>
-</div>
-</div>
-<img class="hero-img" src="assets/1795654125094.jpg" alt="واجهة محل السندباد للأحذية والشنط">
-</section>
-
-<section class="wrap">
-<div class="delivery-banner">
-<span>🚚</span>
-<strong>التوصيل دينارين فقط</strong>
-<span>لجميع مناطق المملكة الأردنية</span>
-</div>
-
-<nav class="category-nav" aria-label="تصفح أقسام المنتجات">
-<a href="#winter">البوط الشتوي</a>
-<a href="#heels">بواط كعب</a>
-<a href="#slippers">بوابيج طبي</a>
-<a href="#sports">بوط رياضي</a>
-<a href="#bags">الشنط</a>
-<a href="#girls">بناتي</a>
-<a href="#boys">ولادي</a>
-<a href="#women_heels">أحذية نسائي كعب</a>
-<a href="#women_shoes">أحذية نسائي</a>
-</nav>
-</section>
-
-<section class="products-area" id="products">
-<div class="wrap sections" id="catalog"></div>
-</section>
-
-<section class="wrap how">
-<h2>كيف بتطلب</h2>
-<div class="steps">
-<div class="step"><b>1</b><strong>اختار الموديل</strong><p>تصفح المنتجات هون أو على صفحتنا بالإنستغرام.</p></div>
-<div class="step"><b>2</b><strong>ابعتلنا على واتساب</strong><p>اضغط على زر الطلب وبنفتحلك محادثة معنا مباشرة.</p></div>
-<div class="step"><b>3</b><strong>استلم طلبك</strong><p>بنأكد معك المقاس واللون والتوصيل.</p></div>
-</div>
-</section>
-
-<section class="contact">
-<div class="wrap contact-inner">
-<div>
-<h2>تواصل معنا</h2>
-<p>واتساب: <span dir="ltr">+962785616124</span></p>
-<p>إنستغرام: <span dir="ltr">@alsindbad_1</span></p>
-<p>الموقع: عمّان، صويلح، شارع الأميرة هيا</p>
-<p>السبت إلى الخميس: من 11 صباحاً حتى 10 مساءً</p>
-<p>الجمعة: من 4 مساءً حتى 10 مساءً</p>
-</div>
-<div class="contact-links">
-<a href="https://wa.me/962785616124?text=مرحبا%20السندباد،%20بدي%20أستفسر%20عن%20منتجاتكم" target="_blank" rel="noopener">اطلب عبر واتساب</a>
-<a href="https://www.instagram.com/alsindbad_1/" target="_blank" rel="noopener">تابعنا على إنستغرام</a>
-<a href="https://maps.app.goo.gl/i2CbFxRn71bDd6wQ6" target="_blank" rel="noopener">كيف توصلنا</a>
-</div>
-</div>
-</section>
-</main>
-
-<footer>© السندباد للأحذية والشنط</footer>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض صورة المنتج">
-<div class="lightbox-inner">
-<div class="lightbox-top">
-<strong id="lightbox-name"></strong>
-<button class="close" type="button" aria-label="إغلاق">×</button>
-</div>
-<div class="lightbox-stage"><img id="lightbox-img" alt=""></div>
-<div class="gallery-thumbs" id="gallery-thumbs" aria-label="صور إضافية للمنتج"></div>
-<a id="lightbox-order" class="order" target="_blank" rel="noopener">اطلب عبر واتساب</a>
-</div>
-</div>
-
-<script>
 const PRODUCTS = `
 winter | 73e7e348f7f8742cc930d0cb4af87860.jpg | بوط شتوي بدون كعب بإبزيم عريض
 winter | e89185740371a6edf6b5767fa298ea95.jpg, 1795718976298.jpg | بوط شتوي بدون كعب بشعار B
@@ -221,12 +23,10 @@ winter | e3b99fe00116fae72466a88355932c87.jpg | بوط شتوي قصير بنع�
 winter | 6851013f6bf475c4e1f9a77f2991858b.jpg | بوط شتوي بفرو داخلي ونعل سميك
 winter | 42c8d3dad1c6fd280cf3153578704451.jpg | بوط شتوي طويل بكعب رفيع
 winter | b087daa2e74001058ba9b06c2964b2b6.jpg | بوط شتوي طويل بكعب واطي وظهر مطاط
-
 heels | FB_IMG_1795647174021.jpg | بوط كعب موديل 1
 heels | FB_IMG_1795647171972.jpg | بوط كعب موديل 2
 heels | FB_IMG_1795647169836.jpg | بوط كعب موديل 3
 heels | FB_IMG_1795647167635.jpg | بوط كعب موديل 4
-
 slippers | 9864cd36e79cf8e7b7f811fdcaff0b77.jpg | بابوج طبي مسكر من الأمام سادة
 slippers | f322521cdce570769dc6d7087976bb36.jpg | بابوج طبي مسكر من الأمام بإبزيم وتطريز
 slippers | 7a2ecc760de737353798df6cba11624a.jpg | بابوج طبي أسود بإبزيم مربع
@@ -236,98 +36,77 @@ slippers | ff06506fc4f4cc474867310296086273.jpg | بابوج طبي أسود ب�
 slippers | 99f735cef13adbc4df1fa829261494f4.jpg | بابوج طبي بني بنعل سميك
 `;
 
-const SECTIONS = [
-{id:'winter',title:'البوط الشتوي',desc:'تصفح موديلات البوط الشتوي. ابعتلنا على واتساب للاستفسار عن اللون والمقاس.'},
-{id:'heels',title:'بواط كعب',desc:'تصفح موديلات بواط الكعب. ابعتلنا على واتساب للاستفسار عن اللون والمقاس.'},
-{id:'slippers',title:'البوابيج الطبية',desc:'تصفح موديلات البوابيج الطبية. ابعتلنا على واتساب للاستفسار عن اللون والمقاس.'},
-{id:'sports',title:'البوط الرياضي',desc:'قريباً بنضيف موديلات البوط الرياضي.'},
-{id:'bags',title:'الشنط',desc:'تصفح موديلات الشنط. ابعتلنا على واتساب للاستفسار عن الألوان المتوفرة.'},
-{id:'girls',title:'أحذية بناتي',desc:'تصفح موديلات أحذية البناتي.'},
-{id:'boys',title:'أحذية ولادي',desc:'تصفح موديلات أحذية الولادي.'},
-{id:'women_heels',title:'أحذية نسائي كعب',desc:'تصفح موديلات الأحذية النسائية بالكعب.'},
-{id:'women_shoes',title:'أحذية نسائي',desc:'تصفح موديلات الأحذية النسائية.'}
+const FALLBACK_SECTIONS = [
+{id:'winter',title:'البوط الشتوي'},
+{id:'heels',title:'بواط كعب'},
+{id:'slippers',title:'البوابيج الطبية'},
+{id:'sports',title:'البوط الرياضي'},
+{id:'bags',title:'الشنط'},
+{id:'girls',title:'بناتي'},
+{id:'boys',title:'ولادي'},
+{id:'women_heels',title:'أحذية نسائي كعب'},
+{id:'women_shoes',title:'أحذية نسائي'}
 ];
 
-const items = PRODUCTS.trim().split('\n').map(line=>line.trim()).filter(Boolean).map(line=>{
+const legacyItems = PRODUCTS.trim().split('\n')
+.filter(line=>line.trim())
+.map(line=>{
 const [cat,imgsStr,...nameParts]=line.split('|').map(s=>s.trim());
 const imgs=imgsStr.split(',').map(s=>s.trim()).filter(Boolean);
-return {cat,img:imgs[0],extraImgs:imgs.slice(1),name:nameParts.join(' | ')};
+return {
+cat,
+name:nameParts.join(' | '),
+images:imgs.map(img=>'assets/'+img),
+price:null
+};
 });
 
 const catalog=document.getElementById('catalog');
-
-SECTIONS.forEach((sec,index)=>{
-const secItems=items.filter(i=>i.cat===sec.id);
-const head=document.createElement('div');
-head.className=index===0?'section-head':'section-head subsection';
-head.id=sec.id;
-head.innerHTML=`<h2>${sec.title}</h2><p>${sec.desc}</p>`;
-catalog.appendChild(head);
-
-if(!secItems.length){
-const empty=document.createElement('div');
-empty.className='empty-section';
-empty.innerHTML='<p>سيتم إضافة المنتجات لهذا القسم قريباً.</p>';
-catalog.appendChild(empty);
-return;
-}
-
-const grid=document.createElement('div');
-grid.className='product-grid';
-
-secItems.forEach(item=>{
-const imgFullUrl=window.location.origin+'/assets/'+item.img;
-const waUrl='https://wa.me/962785616124?text='+encodeURIComponent('مرحبا السندباد، بدي أستفسر عن: '+item.name+'\n'+imgFullUrl);
-const article=document.createElement('article');
-article.className='product';
-const productImages=[item.img,...item.extraImgs];
-const imagesAttr=encodeURIComponent(JSON.stringify(productImages));
-
-article.innerHTML=`
-<button class="photo" type="button" data-images="${imagesAttr}" data-name="${item.name}" aria-label="عرض صور ${item.name}">
-<img src="assets/${item.img}" alt="${item.name}" loading="lazy">
-</button>
-<div class="product-info">
-<h3>${item.name}</h3>
-<a class="order small" href="${waUrl}" target="_blank" rel="noopener">اطلب عبر واتساب</a>
-</div>`;
-grid.appendChild(article);
-});
-catalog.appendChild(grid);
-});
+const nav=document.querySelector('.category-nav');
 
 const box=document.getElementById('lightbox');
 const big=document.getElementById('lightbox-img');
 const title=document.getElementById('lightbox-name');
 const order=document.getElementById('lightbox-order');
 const thumbs=document.getElementById('gallery-thumbs');
+
 let currentImages=[];
+
+function makeWhatsAppLink(name,imageUrl){
+const message='مرحبا السندباد، بدي أستفسر عن: '+name+
+(imageUrl?'\n'+imageUrl:'');
+return 'https://wa.me/962785616124?text='+encodeURIComponent(message);
+}
 
 function showGalleryImage(index){
 if(!currentImages.length)return;
+
 const safeIndex=Math.max(0,Math.min(index,currentImages.length-1));
-big.src='assets/'+currentImages[safeIndex];
+big.src=currentImages[safeIndex];
 big.alt=title.textContent;
+
 thumbs.querySelectorAll('.gallery-thumb').forEach((thumb,i)=>{
 thumb.classList.toggle('active',i===safeIndex);
 });
 }
 
-document.querySelectorAll('.photo').forEach(btn=>btn.addEventListener('click',()=>{
-const name=btn.dataset.name;
-currentImages=JSON.parse(decodeURIComponent(btn.dataset.images||'%5B%5D'));
-title.textContent=name;
-order.href='https://wa.me/962785616124?text='+encodeURIComponent('مرحبا السندباد، بدي أستفسر عن: '+name+'\n'+window.location.origin+'/assets/'+currentImages[0]);
+function openGallery(item){
+currentImages=item.images;
+title.textContent=item.name;
+order.href=makeWhatsAppLink(item.name,currentImages[0]);
 
 thumbs.innerHTML='';
-currentImages.forEach((imageName,index)=>{
+
+currentImages.forEach((imageUrl,index)=>{
 const thumb=document.createElement('button');
 thumb.type='button';
 thumb.className='gallery-thumb'+(index===0?' active':'');
 thumb.setAttribute('aria-label','عرض الصورة '+(index+1));
+
 const image=document.createElement('img');
-image.src='assets/'+imageName;
-image.alt=name+' - صورة '+(index+1);
+image.src=imageUrl;
+image.alt=item.name+' - صورة '+(index+1);
+
 thumb.appendChild(image);
 thumb.addEventListener('click',()=>showGalleryImage(index));
 thumbs.appendChild(thumb);
@@ -335,9 +114,10 @@ thumbs.appendChild(thumb);
 
 thumbs.classList.toggle('show',currentImages.length>1);
 showGalleryImage(0);
+
 box.classList.add('open');
 document.body.style.overflow='hidden';
-}));
+}
 
 function closeBox(){
 box.classList.remove('open');
@@ -347,9 +127,152 @@ thumbs.innerHTML='';
 thumbs.classList.remove('show');
 currentImages=[];
 }
+
 box.querySelector('.close').addEventListener('click',closeBox);
-box.addEventListener('click',e=>{if(e.target===box)closeBox();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBox();});
-</script>
-</body>
-</html>
+box.addEventListener('click',e=>{
+if(e.target===box)closeBox();
+});
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape')closeBox();
+});
+
+function createProductCard(item){
+const article=document.createElement('article');
+article.className='product';
+
+const photo=document.createElement('button');
+photo.className='photo';
+photo.type='button';
+photo.setAttribute('aria-label','عرض صور '+item.name);
+
+const image=document.createElement('img');
+image.src=item.images[0];
+image.alt=item.name;
+image.loading='lazy';
+
+photo.appendChild(image);
+photo.addEventListener('click',()=>openGallery(item));
+
+const info=document.createElement('div');
+info.className='product-info';
+
+const name=document.createElement('h3');
+name.textContent=item.name;
+info.appendChild(name);
+
+if(item.price!==null && item.price!==undefined){
+const price=document.createElement('strong');
+price.textContent=Number(item.price).toFixed(2)+' دينار';
+info.appendChild(price);
+}
+
+const link=document.createElement('a');
+link.className='order small';
+link.href=makeWhatsAppLink(item.name,item.images[0]);
+link.target='_blank';
+link.rel='noopener';
+link.textContent='اطلب عبر واتساب';
+
+info.appendChild(link);
+article.append(photo,info);
+
+return article;
+}
+
+async function loadStore(){
+catalog.innerHTML='<p>جاري تحميل المنتجات...</p>';
+
+try{
+const [categoriesResult,productsResult]=await Promise.all([
+db.from('categories')
+.select('id,slug,name,sort_order,active')
+.eq('active',true)
+.order('sort_order',{ascending:true}),
+
+db.from('products')
+.select('id,name,category,image_url,price,active')
+.eq('active',true)
+.order('created_at',{ascending:false})
+]);
+
+if(categoriesResult.error)throw categoriesResult.error;
+if(productsResult.error)throw productsResult.error;
+
+const categories=categoriesResult.data||[];
+const dbProducts=productsResult.data||[];
+
+if(!categories.length){
+throw new Error('لا توجد أقسام نشطة في قاعدة البيانات');
+}
+
+renderStore(categories,dbProducts);
+
+}catch(error){
+console.error('Store loading error:',error);
+
+catalog.innerHTML=
+'<div class="empty-section"><p>تعذر تحميل المنتجات حالياً. يرجى تحديث الصفحة بعد قليل.</p></div>';
+
+}
+}
+
+function renderStore(categories,dbProducts){
+catalog.innerHTML='';
+nav.innerHTML='';
+
+categories.forEach(category=>{
+const navLink=document.createElement('a');
+navLink.href='#'+category.slug;
+navLink.textContent=category.name;
+nav.appendChild(navLink);
+
+const head=document.createElement('div');
+head.className='section-head subsection';
+head.id=category.slug;
+
+const heading=document.createElement('h2');
+heading.textContent=category.name;
+
+const description=document.createElement('p');
+description.textContent='تصفح المنتجات المتوفرة في هذا القسم. للاستفسار عن المقاس واللون، تواصل معنا على واتساب.';
+
+head.append(heading,description);
+catalog.appendChild(head);
+
+const oldProducts=legacyItems
+.filter(item=>item.cat===category.slug);
+
+const newProducts=dbProducts
+.filter(product=>product.category===category.slug && product.image_url)
+.map(product=>({
+name:product.name,
+images:[product.image_url],
+price:product.price
+}));
+
+const allProducts=[...newProducts,...oldProducts];
+
+if(!allProducts.length){
+const empty=document.createElement('div');
+empty.className='empty-section';
+
+const message=document.createElement('p');
+message.textContent='سيتم إضافة المنتجات لهذا القسم قريباً.';
+
+empty.appendChild(message);
+catalog.appendChild(empty);
+return;
+}
+
+const grid=document.createElement('div');
+grid.className='product-grid';
+
+allProducts.forEach(item=>{
+grid.appendChild(createProductCard(item));
+});
+
+catalog.appendChild(grid);
+});
+}
+
+loadStore();
