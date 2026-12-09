@@ -1,4 +1,443 @@
 
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#B3201F">
+<meta name="description" content="السندباد للأحذية والشنط في الأردن">
+<title>السندباد للأحذية والشنط | الأردن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+--red:#B3201F;
+--ink:#1F1A18;
+--muted:#655b56;
+--cream:#FBF7F4;
+--line:#E8DCD3;
+--soft:#F1E4DB;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+font-family:'Cairo',sans-serif;
+background:var(--cream);
+color:var(--ink);
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.container{width:min(1160px,92%);margin:auto}
+header{
+background:#fff;
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:20;
+}
+.header-inner{
+min-height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.brand img{
+width:55px;height:55px;object-fit:contain;border-radius:12px;
+}
+.brand span{font-size:19px}
+.order{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+background:var(--red);
+color:#fff;
+padding:11px 20px;
+border-radius:9px;
+font-weight:700;
+transition:.2s;
+}
+.order:hover{background:#8e1918;transform:translateY(-1px)}
+.hero{padding:45px 0 35px}
+.hero-inner{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center;
+}
+.eyebrow{
+display:inline-block;
+background:var(--soft);
+color:var(--red);
+padding:7px 14px;
+border-radius:30px;
+font-size:13px;
+font-weight:700;
+}
+.hero h1{
+font-size:clamp(30px,5vw,48px);
+line-height:1.45;
+margin:15px 0;
+font-weight:800;
+}
+.hero h1 span{color:var(--red)}
+.hero p{
+color:var(--muted);
+line-height:2;
+font-size:16px;
+max-width:520px;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.secondary{
+border:1px solid var(--line);
+padding:10px 20px;
+border-radius:9px;
+font-weight:700;
+background:#fff;
+}
+.hero-image{
+width:100%;
+height:390px;
+object-fit:cover;
+border-radius:20px;
+background:var(--soft);
+}
+.delivery{
+background:var(--red);
+color:#fff;
+padding:14px;
+text-align:center;
+font-weight:700;
+}
+.section-title{
+text-align:center;
+margin:42px 0 22px;
+}
+.section-title h2{font-size:27px;margin:0 0 8px}
+.section-title p{color:var(--muted);margin:0}
+.category-nav{
+display:flex;
+gap:10px;
+overflow-x:auto;
+padding:15px 4%;
+background:#fff;
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line);
+scrollbar-width:thin;
+}
+.category-nav a{
+white-space:nowrap;
+padding:9px 17px;
+border:1px solid var(--line);
+border-radius:30px;
+font-size:14px;
+font-weight:700;
+}
+.category-nav a:hover{background:var(--red);color:#fff;border-color:var(--red)}
+#catalog{padding:10px 0 45px}
+.section-head{
+margin:35px 0 17px;
+padding-bottom:12px;
+border-bottom:2px solid var(--soft);
+}
+.section-head h2{margin:0;color:var(--red);font-size:25px}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.9}
+.product-grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:18px;
+}
+.product{
+background:#fff;
+border:1px solid var(--line);
+border-radius:13px;
+overflow:hidden;
+transition:.2s;
+}
+.product:hover{transform:translateY(-3px);box-shadow:0 8px 25px #0000000d}
+.photo{
+display:block;
+width:100%;
+padding:0;
+border:0;
+background:var(--soft);
+cursor:pointer;
+}
+.photo img{
+display:block;
+width:100%;
+height:255px;
+object-fit:cover;
+}
+.product-info{padding:13px}
+.product-info h3{
+font-size:14px;
+line-height:1.8;
+margin:0 0 9px;
+min-height:50px;
+}
+.product-info strong{
+display:block;
+color:var(--red);
+font-size:17px;
+margin-bottom:10px;
+}
+.order.small{
+width:100%;
+font-size:13px;
+padding:9px;
+}
+.empty-section{
+background:#fff;
+border:1px dashed var(--line);
+border-radius:12px;
+padding:22px;
+text-align:center;
+color:var(--muted);
+}
+.loading{text-align:center;padding:35px;color:var(--muted)}
+.how{padding:45px 0;background:#fff}
+.steps{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+margin-top:25px;
+}
+.step{
+border:1px solid var(--line);
+border-radius:13px;
+padding:22px;
+text-align:center;
+}
+.step b{
+display:inline-flex;
+width:38px;height:38px;
+align-items:center;justify-content:center;
+border-radius:50%;
+background:var(--soft);
+color:var(--red);
+font-size:18px;
+}
+.step h3{font-size:17px;margin:10px 0 5px}
+.step p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.contact{
+background:var(--red);
+color:#fff;
+padding:42px 0;
+text-align:center;
+}
+.contact h2{font-size:27px;margin:0 0 10px}
+.contact p{line-height:2;margin:5px 0}
+.contact-links{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+.contact-links a{
+background:#fff;
+color:var(--red);
+padding:10px 20px;
+border-radius:8px;
+font-weight:700;
+}
+footer{
+background:#211c1a;
+color:#eee;
+text-align:center;
+padding:20px;
+font-size:13px;
+}
+#lightbox{
+display:none;
+position:fixed;
+inset:0;
+z-index:100;
+background:#000e;
+align-items:center;
+justify-content:center;
+padding:18px;
+}
+#lightbox.open{display:flex}
+.lightbox-content{
+background:#fff;
+width:min(650px,100%);
+max-height:95vh;
+overflow:auto;
+border-radius:15px;
+padding:15px;
+position:relative;
+text-align:center;
+}
+#lightbox .close{
+position:absolute;
+top:8px;
+left:10px;
+border:0;
+background:var(--red);
+color:#fff;
+width:35px;height:35px;
+border-radius:50%;
+font-size:23px;
+cursor:pointer;
+}
+#lightbox-img{
+width:100%;
+height:min(60vh,480px);
+object-fit:contain;
+background:#f7f2ee;
+border-radius:9px;
+}
+#lightbox-name{font-size:17px;margin:12px 0}
+#gallery-thumbs{
+display:none;
+gap:8px;
+justify-content:center;
+flex-wrap:wrap;
+margin:12px 0;
+}
+#gallery-thumbs.show{display:flex}
+.gallery-thumb{
+width:60px;height:60px;
+padding:2px;
+border:2px solid var(--line);
+background:#fff;
+border-radius:7px;
+overflow:hidden;
+cursor:pointer;
+}
+.gallery-thumb.active{border-color:var(--red)}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover}
+@media(max-width:850px){
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero-image{height:320px}
+}
+@media(max-width:600px){
+.header-inner{min-height:65px}
+.brand img{width:45px;height:45px}
+.brand span{font-size:15px}
+.header-inner>.order{font-size:12px;padding:9px 12px}
+.hero{padding:28px 0}
+.hero-inner{grid-template-columns:1fr;gap:20px}
+.hero h1{font-size:31px}
+.hero-image{height:260px;grid-row:1}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.photo img{height:190px}
+.product-info{padding:10px}
+.product-info h3{font-size:12px;min-height:48px}
+.product-info strong{font-size:15px}
+.steps{grid-template-columns:1fr}
+.section-head h2{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container header-inner">
+<a class="brand" href="#">
+<img src="assets/ffd961e21eeced474e91cc98cc7cbd02.jpg" alt="شعار السندباد">
+<span>السندباد للأحذية والشنط</span>
+</a>
+<a class="order" href="https://wa.me/962785616124" target="_blank" rel="noopener">تواصل معنا</a>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="container hero-inner">
+<div>
+<span class="eyebrow">أهلاً وسهلاً بكم في السندباد</span>
+<h1>أناقتك تبدأ من <span>السندباد</span></h1>
+<p>تسوقي أحدث موديلات الأحذية والشنط، واختاري القطعة المناسبة لإطلالتك. نسعد بخدمتكم وتوصيل طلباتكم إلى جميع أنحاء الأردن.</p>
+<div class="hero-actions">
+<a class="order" href="#catalog">تسوقي الآن</a>
+<a class="secondary" href="https://wa.me/962785616124" target="_blank" rel="noopener">اسألي عبر واتساب</a>
+</div>
+</div>
+<img class="hero-image" src="assets/1795654125094.jpg" alt="السندباد للأحذية والشنط">
+</div>
+</section>
+
+<div class="delivery">🚚 التوصيل لجميع أنحاء المملكة بدينارين فقط</div>
+
+<section class="container">
+<div class="section-title">
+<h2>تسوق حسب القسم</h2>
+<p>اختاري القسم وشاهدي المنتجات المتوفرة</p>
+</div>
+</section>
+
+<nav class="category-nav" aria-label="أقسام المتجر"></nav>
+
+<section class="container">
+<div id="catalog">
+<div class="loading">جاري تحميل المنتجات...</div>
+</div>
+</section>
+
+<section class="how">
+<div class="container">
+<div class="section-title">
+<h2>كيف تطلبين؟</h2>
+<p>طلبك من السندباد سهل وبسيط</p>
+</div>
+<div class="steps">
+<div class="step">
+<b>1</b>
+<h3>اختاري المنتج</h3>
+<p>تصفحي الأقسام واختاري الموديل الذي يعجبك.</p>
+</div>
+<div class="step">
+<b>2</b>
+<h3>تواصلي معنا</h3>
+<p>اضغطي على اطلب عبر واتساب للاستفسار عن المقاس واللون.</p>
+</div>
+<div class="step">
+<b>3</b>
+<h3>استلمي طلبك</h3>
+<p>نوصل طلبك إلى جميع أنحاء المملكة بدينارين.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="contact">
+<div class="container">
+<h2>يسعدنا تواصلكم معنا ❤️</h2>
+<p>السندباد للأحذية والشنط</p>
+<p>عمّان - صويلح - شارع الأميرة هيا</p>
+<p>التوصيل لجميع أنحاء الأردن بدينارين</p>
+<div class="contact-links">
+<a href="https://wa.me/962785616124" target="_blank" rel="noopener">واتساب</a>
+<a href="https://www.instagram.com/alsindbad_1/" target="_blank" rel="noopener">إنستغرام</a>
+<a href="https://www.google.com/maps/search/?api=1&query=صويلح+شارع+الأميرة+هيا+عمان" target="_blank" rel="noopener">موقعنا</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+© السندباد للأحذية والشنط - جميع الحقوق محفوظة
+</footer>
+
+<div id="lightbox">
+<div class="lightbox-content">
+<button class="close" type="button" aria-label="إغلاق">×</button>
+<img id="lightbox-img" src="" alt="">
+<h3 id="lightbox-name"></h3>
+<div id="gallery-thumbs"></div>
+<a id="lightbox-order" class="order" href="#" target="_blank" rel="noopener">اطلب عبر واتساب</a>
+</div>
+</div>
+
+<script>
 const SUPABASE_URL = 'https://btwfkmhcpbrwfspfvomq.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_szCrTTyeyweZjagUb_byfA_4gcva6io';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -63,13 +502,11 @@ price:null
 
 const catalog=document.getElementById('catalog');
 const nav=document.querySelector('.category-nav');
-
 const box=document.getElementById('lightbox');
 const big=document.getElementById('lightbox-img');
 const title=document.getElementById('lightbox-name');
 const order=document.getElementById('lightbox-order');
 const thumbs=document.getElementById('gallery-thumbs');
-
 let currentImages=[];
 
 function makeWhatsAppLink(name,imageUrl){
@@ -80,11 +517,9 @@ return 'https://wa.me/962785616124?text='+encodeURIComponent(message);
 
 function showGalleryImage(index){
 if(!currentImages.length)return;
-
 const safeIndex=Math.max(0,Math.min(index,currentImages.length-1));
 big.src=currentImages[safeIndex];
 big.alt=title.textContent;
-
 thumbs.querySelectorAll('.gallery-thumb').forEach((thumb,i)=>{
 thumb.classList.toggle('active',i===safeIndex);
 });
@@ -94,27 +529,21 @@ function openGallery(item){
 currentImages=item.images;
 title.textContent=item.name;
 order.href=makeWhatsAppLink(item.name,currentImages[0]);
-
 thumbs.innerHTML='';
-
 currentImages.forEach((imageUrl,index)=>{
 const thumb=document.createElement('button');
 thumb.type='button';
 thumb.className='gallery-thumb'+(index===0?' active':'');
 thumb.setAttribute('aria-label','عرض الصورة '+(index+1));
-
 const image=document.createElement('img');
 image.src=imageUrl;
 image.alt=item.name+' - صورة '+(index+1);
-
 thumb.appendChild(image);
 thumb.addEventListener('click',()=>showGalleryImage(index));
 thumbs.appendChild(thumb);
 });
-
 thumbs.classList.toggle('show',currentImages.length>1);
 showGalleryImage(0);
-
 box.classList.add('open');
 document.body.style.overflow='hidden';
 }
@@ -149,7 +578,6 @@ const image=document.createElement('img');
 image.src=item.images[0];
 image.alt=item.name;
 image.loading='lazy';
-
 photo.appendChild(image);
 photo.addEventListener('click',()=>openGallery(item));
 
@@ -172,15 +600,66 @@ link.href=makeWhatsAppLink(item.name,item.images[0]);
 link.target='_blank';
 link.rel='noopener';
 link.textContent='اطلب عبر واتساب';
-
 info.appendChild(link);
-article.append(photo,info);
 
+article.append(photo,info);
 return article;
 }
 
+function renderStore(categories,dbProducts){
+catalog.innerHTML='';
+nav.innerHTML='';
+
+categories.forEach(category=>{
+const navLink=document.createElement('a');
+navLink.href='#'+category.slug;
+navLink.textContent=category.name;
+nav.appendChild(navLink);
+
+const head=document.createElement('div');
+head.className='section-head';
+head.id=category.slug;
+
+const heading=document.createElement('h2');
+heading.textContent=category.name;
+
+const description=document.createElement('p');
+description.textContent='تصفح المنتجات المتوفرة في هذا القسم. للاستفسار عن المقاس واللون، تواصل معنا على واتساب.';
+
+head.append(heading,description);
+catalog.appendChild(head);
+
+const oldProducts=legacyItems.filter(item=>item.cat===category.slug);
+
+const newProducts=dbProducts
+.filter(product=>product.category===category.slug && product.image_url)
+.map(product=>({
+name:product.name,
+images:[product.image_url],
+price:product.price
+}));
+
+const allProducts=[...newProducts,...oldProducts];
+
+if(!allProducts.length){
+const empty=document.createElement('div');
+empty.className='empty-section';
+const message=document.createElement('p');
+message.textContent='سيتم إضافة المنتجات لهذا القسم قريباً.';
+empty.appendChild(message);
+catalog.appendChild(empty);
+return;
+}
+
+const grid=document.createElement('div');
+grid.className='product-grid';
+allProducts.forEach(item=>grid.appendChild(createProductCard(item)));
+catalog.appendChild(grid);
+});
+}
+
 async function loadStore(){
-catalog.innerHTML='<p>جاري تحميل المنتجات...</p>';
+catalog.innerHTML='<div class="loading">جاري تحميل المنتجات...</div>';
 
 try{
 const [categoriesResult,productsResult]=await Promise.all([
@@ -201,78 +680,24 @@ if(productsResult.error)throw productsResult.error;
 const categories=categoriesResult.data||[];
 const dbProducts=productsResult.data||[];
 
-if(!categories.length){
-throw new Error('لا توجد أقسام نشطة في قاعدة البيانات');
-}
+if(!categories.length)throw new Error('لا توجد أقسام نشطة في قاعدة البيانات');
 
 renderStore(categories,dbProducts);
 
 }catch(error){
 console.error('Store loading error:',error);
-
-catalog.innerHTML=
-'<div class="empty-section"><p>تعذر تحميل المنتجات حالياً. يرجى تحديث الصفحة بعد قليل.</p></div>';
-
+renderStore(
+FALLBACK_SECTIONS.map((section,index)=>({
+slug:section.id,
+name:section.title,
+sort_order:index
+})),
+[]
+);
 }
-}
-
-function renderStore(categories,dbProducts){
-catalog.innerHTML='';
-nav.innerHTML='';
-
-categories.forEach(category=>{
-const navLink=document.createElement('a');
-navLink.href='#'+category.slug;
-navLink.textContent=category.name;
-nav.appendChild(navLink);
-
-const head=document.createElement('div');
-head.className='section-head subsection';
-head.id=category.slug;
-
-const heading=document.createElement('h2');
-heading.textContent=category.name;
-
-const description=document.createElement('p');
-description.textContent='تصفح المنتجات المتوفرة في هذا القسم. للاستفسار عن المقاس واللون، تواصل معنا على واتساب.';
-
-head.append(heading,description);
-catalog.appendChild(head);
-
-const oldProducts=legacyItems
-.filter(item=>item.cat===category.slug);
-
-const newProducts=dbProducts
-.filter(product=>product.category===category.slug && product.image_url)
-.map(product=>({
-name:product.name,
-images:[product.image_url],
-price:product.price
-}));
-
-const allProducts=[...newProducts,...oldProducts];
-
-if(!allProducts.length){
-const empty=document.createElement('div');
-empty.className='empty-section';
-
-const message=document.createElement('p');
-message.textContent='سيتم إضافة المنتجات لهذا القسم قريباً.';
-
-empty.appendChild(message);
-catalog.appendChild(empty);
-return;
-}
-
-const grid=document.createElement('div');
-grid.className='product-grid';
-
-allProducts.forEach(item=>{
-grid.appendChild(createProductCard(item));
-});
-
-catalog.appendChild(grid);
-});
 }
 
 loadStore();
+</script>
+</body>
+</html>
