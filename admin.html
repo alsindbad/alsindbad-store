@@ -58,6 +58,7 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 <button class="tab active" data-tab="products">المنتجات</button>
 <button class="tab" data-tab="categories">الأقسام</button>
 <button class="tab" data-tab="orders">الطلبات</button>
+<button class="tab" data-tab="sales">بيع من المحل</button>
 </div>
 
 <section id="products-section">
@@ -108,6 +109,27 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 <h2>طلبات الزبائن</h2>
 <button class="btn btn-sec" onclick="loadOrders()">تحديث الطلبات</button>
 <div id="orders-list"></div>
+</section>
+
+<section id="sales-section" class="hide">
+<h2>تسجيل بيع من المحل</h2>
+<p class="muted">اختر المنتج والمقاس واللون والكمية المباعة. سيتم خصم الكمية من المخزون مباشرة.</p>
+
+<label>المنتج</label>
+<select id="sale-product" onchange="loadSaleVariants()">
+<option value="">اختر المنتج</option>
+</select>
+
+<label>المقاس واللون</label>
+<select id="sale-variant">
+<option value="">اختر المقاس واللون</option>
+</select>
+
+<label>الكمية المباعة</label>
+<input id="sale-quantity" type="number" min="1" step="1" value="1">
+
+<button class="btn" id="sale-btn" onclick="recordShopSale()">تأكيد البيع وخصم المخزون</button>
+<div id="sale-status" class="msg"></div>
 </section>
 
 <button class="btn btn-sec" onclick="logout()">تسجيل الخروج</button>
@@ -202,13 +224,21 @@ const tab=button.dataset.tab;
 document.getElementById('products-section').classList.toggle('hide',tab!=='products');
 document.getElementById('categories-section').classList.toggle('hide',tab!=='categories');
 document.getElementById('orders-section').classList.toggle('hide',tab!=='orders');
+document.getElementById('sales-section').classList.toggle('hide',tab!=='sales');
 
 if(tab==='categories')await loadCategories();
+
 if(tab==='products'){
 await loadCategories();
 await loadProducts();
 }
+
 if(tab==='orders')await loadOrders();
+
+if(tab==='sales'){
+await loadProducts();
+loadSaleOptions();
+}
 });
 });
 
@@ -294,7 +324,7 @@ active:true
 if(error)throw error;
 
 input.value='';
-showMsg('تمت إضافة القسم بنجاح.','false'==='true','category-status');
+showMsg('تمت إضافة القسم بنجاح.',false,'category-status');
 await loadCategories();
 
 }catch(e){
@@ -629,6 +659,110 @@ return;
 }
 
 await loadProducts();
+}
+
+/* البيع من المحل */
+
+function loadSaleOptions(){
+const select=document.getElementById('sale-product');
+const previousValue=select.value;
+
+select.innerHTML='<option value="">اختر المنتج</option>';
+
+productsList.forEach(product=>{
+const option=document.createElement('option');
+option.value=product.id;
+option.textContent=product.name;
+select.appendChild(option);
+});
+
+if(productsList.some(p=>p.id===previousValue)){
+select.value=previousValue;
+}
+
+loadSaleVariants();
+}
+
+function loadSaleVariants(){
+const productId=document.getElementById('sale-product').value;
+const select=document.getElementById('sale-variant');
+
+select.innerHTML='<option value="">اختر المقاس واللون</option>';
+
+const product=productsList.find(p=>p.id===productId);
+if(!product)return;
+
+(product.variants||[]).forEach(v=>{
+const option=document.createElement('option');
+option.value=v.id;
+option.textContent=
+`${v.size||'بدون مقاس'} - ${v.color||'بدون لون'} (المتوفر: ${v.stock})`;
+select.appendChild(option);
+});
+}
+
+async function recordShopSale(){
+const productId=document.getElementById('sale-product').value;
+const variantId=document.getElementById('sale-variant').value;
+const quantity=Number(document.getElementById('sale-quantity').value);
+const btn=document.getElementById('sale-btn');
+
+if(!productId||!variantId){
+showMsg('اختر المنتج والمقاس واللون أولاً',true,'sale-status');
+return;
+}
+
+if(!Number.isInteger(quantity)||quantity<1){
+showMsg('أدخل كمية صحيحة أكبر من صفر',true,'sale-status');
+return;
+}
+
+const product=productsList.find(p=>p.id===productId);
+const variant=product?.variants?.find(v=>v.id===variantId);
+
+if(!variant){
+showMsg('الخيار غير موجود. حدّث الصفحة وحاول مرة ثانية.',true,'sale-status');
+return;
+}
+
+if(quantity>variant.stock){
+showMsg(`الكمية غير كافية. المتوفر حالياً: ${variant.stock}`,true,'sale-status');
+return;
+}
+
+btn.disabled=true;
+
+try{
+const newStock=variant.stock-quantity;
+
+const {data,error}=await db.from('variants')
+.update({stock:newStock})
+.eq('id',variantId)
+.eq('stock',variant.stock)
+.select('id')
+.maybeSingle();
+
+if(error)throw error;
+
+if(!data){
+throw new Error('المخزون تغيّر قبل تسجيل البيع. حدّث المنتجات وحاول مرة ثانية.');
+}
+
+showMsg(`تم تسجيل البيع بنجاح. المخزون المتبقي: ${newStock}`,false,'sale-status');
+
+document.getElementById('sale-quantity').value=1;
+
+await loadProducts();
+loadSaleOptions();
+
+document.getElementById('sale-product').value=productId;
+loadSaleVariants();
+
+}catch(e){
+showMsg('تعذر تسجيل البيع: '+e.message,true,'sale-status');
+}finally{
+btn.disabled=false;
+}
 }
 
 /* إدارة الطلبات */
